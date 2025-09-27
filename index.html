@@ -1,0 +1,269 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Magic Candle Cake 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      background: linear-gradient(to top, #0a0014, #1a0033 60%, #330066);
+    }
+
+```
+/* Aurora lights */
+.aurora {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at center, rgba(0,255,200,0.15), transparent 70%),
+              radial-gradient(ellipse at center, rgba(255,0,200,0.12), transparent 70%);
+  animation: auroraMove 20s infinite alternate ease-in-out;
+  mix-blend-mode: screen;
+}
+@keyframes auroraMove {
+  0% { transform: translate(-20%, -20%) rotate(0deg); }
+  100% { transform: translate(20%, 20%) rotate(45deg); }
+}
+
+/* Stars */
+.stars {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: transparent url('https://www.transparenttextures.com/patterns/stardust.png') repeat;
+  animation: starScroll 100s linear infinite;
+}
+@keyframes starScroll {
+  from { transform: translate(0,0); }
+  to { transform: translate(-500px,-500px); }
+}
+
+/* Floating orbs */
+.orb {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.8), transparent);
+  animation: float 15s infinite ease-in-out;
+}
+.orb:nth-child(1){ top: 70%; left: 10%; animation-delay: 0s; }
+.orb:nth-child(2){ top: 50%; left: 80%; animation-delay: 3s; }
+.orb:nth-child(3){ top: 30%; left: 20%; animation-delay: 6s; }
+.orb:nth-child(4){ top: 80%; left: 60%; animation-delay: 9s; }
+@keyframes float {
+  0% { transform: translateY(0) scale(1); opacity: 0.8; }
+  50% { transform: translateY(-60px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 0.6; }
+}
+
+/* Confetti */
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 14px;
+  background: red;
+  top: -20px;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0); }
+  100% { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Cake base */
+.cake {
+  position: relative;
+  width: 260px;
+  height: 150px;
+  background: linear-gradient(to bottom, #ff9eb5, #ff6b81);
+  border-radius: 20px;
+  box-shadow: inset 0 -12px 0 #e75472, 0 12px 25px rgba(0,0,0,0.6);
+  z-index: 2;
+}
+
+/* Icing top */
+.cake::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: 0;
+  width: 100%;
+  height: 35px;
+  background: #fff0f5;
+  border-radius: 20px 20px 0 0;
+  box-shadow: inset 0 -5px 0 #ffd6e8;
+}
+
+/* Candle */
+.candle {
+  position: absolute;
+  top: -70px;
+  width: 22px;
+  height: 70px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #ffe4b5,
+    #ffe4b5 12px,
+    #ffdab9 12px,
+    #ffdab9 24px
+  );
+  border-radius: 5px;
+  box-shadow: inset 0 -2px 0 #d2a679;
+}
+.candle:nth-child(1) { left: 25%; transform: translateX(-50%); }
+.candle:nth-child(2) { left: 50%; transform: translateX(-50%); }
+.candle:nth-child(3) { left: 75%; transform: translateX(-50%); }
+
+/* Flame */
+.flame {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 32px;
+  background: radial-gradient(circle at 30% 30%, #fff7a5, #ffae42, #ff4500);
+  border-radius: 50%;
+  box-shadow: 0 0 20px 8px rgba(255,200,0,0.7);
+  animation: flicker 0.18s infinite;
+  cursor: pointer;
+}
+@keyframes flicker {
+  0%   { transform: translateX(-50%) scale(1); opacity: 1; }
+  50%  { transform: translateX(-50%) scale(1.1); opacity: 0.85; }
+  100% { transform: translateX(-50%) scale(0.95); opacity: 1; }
+}
+
+/* Smoke effect */
+.smoke {
+  position: absolute;
+  top: -50px;
+  width: 10px;
+  height: 10px;
+  background: rgba(200,200,200,0.4);
+  border-radius: 50%;
+  opacity: 0;
+  animation: rise 2s forwards;
+}
+@keyframes rise {
+  0% { transform: translate(-50%,0) scale(0.5); opacity: 0.6; }
+  100% { transform: translate(-50%,-80px) scale(1.5); opacity: 0; }
+}
+
+/* Final Message */
+.message {
+  margin-top: 50px;
+  font-size: 2rem;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 0 0 15px #ff69b4, 0 0 25px #ff1493;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 1.2s ease;
+  z-index: 2;
+}
+.message.show { opacity: 1; transform: scale(1); }
+
+/* Reset Button */
+.reset-btn {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(45deg, #ff6b81, #ff1493);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  transition: transform 0.2s ease;
+  z-index: 2;
+}
+.reset-btn:hover { transform: scale(1.1); }
+```
+
+  </style>
+</head>
+<body>
+  <!-- background layers -->
+  <div class="aurora"></div>
+  <div class="stars"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+
+  <!-- falling confetti -->
+
+  <script>
+    for(let i=0;i<30;i++){
+      const c = document.createElement("div");
+      c.className="confetti";
+      c.style.left = Math.random()*100+"%";
+      c.style.background = ["#ff1493","#ff6b81","#ffd700","#00ced1","#32cd32"][Math.floor(Math.random()*5)];
+      c.style.animationDuration = (3+Math.random()*5)+"s";
+      c.style.animationDelay = (Math.random()*5)+"s";
+      document.body.appendChild(c);
+    }
+  </script>
+
+  <!-- cake -->
+
+  <div class="cake">
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+    <div class="candle"><div class="flame"></div></div>
+  </div>
+
+  <div class="message" id="message">Finally... Happy Birthday Bataki 🎉</div>
+  <button class="reset-btn" onclick="resetCake()">Reset 🔄</button>
+
+  <script>
+    const flames = document.querySelectorAll(".flame");
+    const message = document.getElementById("message");
+    const cake = document.querySelector(".cake");
+
+    let blowCount = 0;
+    const maxBlows = 3;
+
+    function createSmoke(x) {
+      const smoke = document.createElement("div");
+      smoke.classList.add("smoke");
+      smoke.style.left = x + "%";
+      cake.appendChild(smoke);
+      setTimeout(()=> smoke.remove(), 2000);
+    }
+
+    function blowCandle(e) {
+      e.target.style.display = "none";
+      createSmoke(50);
+      setTimeout(() => {
+        blowCount++;
+        if (blowCount < maxBlows * flames.length) {
+          e.target.style.display = "block";
+        } else {
+          message.classList.add("show");
+        }
+      }, 1200);
+    }
+
+    flames.forEach(f => f.addEventListener("click", blowCandle));
+
+    function resetCake() {
+      blowCount = 0;
+      flames.forEach(f => f.style.display = "block");
+      message.classList.remove("show");
+    }
+  </script>
+
+</body>
+</html>
